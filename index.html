@@ -3,419 +3,187 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4ef">
-  <meta name="description" content="Portafolio académico y profesional de Sergio Antonio Baltierra Valenzuela: investigación, proyectos, publicaciones y docencia.">
-  <title data-en="Sergio Baltierra — Academic portfolio">Sergio Baltierra — Portafolio académico</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f5f4ef;
-      --white: #fffefa;
-      --ink: #1b2b28;
-      --muted: #65736d;
-      --line: #dedfd6;
-      --green: #376a55;
-      --green-dark: #244b3a;
-      --lime: #dce879;
-      --sans: "DM Sans", sans-serif;
-      --display: "Manrope", sans-serif;
-      --mono: "DM Mono", monospace;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
-    a { color: inherit; }
-    .wrap { width: min(1080px, calc(100% - 44px)); margin-inline: auto; }
-    .topbar { position: sticky; z-index: 5; top: 0; border-bottom: 1px solid var(--line); background: #f5f4eff2; backdrop-filter: blur(12px); }
-    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 13px var(--display); white-space: nowrap; }
-    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: white; font: 12px var(--mono); }
-    .nav-links { display: flex; align-items: center; gap: 19px; }
-    .nav-links a { color: #53615b; font-size: 12px; text-decoration: none; }
-    .nav-links a:hover, .nav-links a:focus-visible { color: var(--green-dark); }
-    .language-toggle, .menu-toggle { padding: 9px 11px; border: 1px solid var(--line); border-radius: 3px; background: var(--white); color: var(--green-dark); font: 500 11px var(--mono); cursor: pointer; }
-    .menu-toggle { display: none; font-size: 18px; }
-    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; gap: clamp(40px, 8vw, 105px); padding-block: 84px 76px; }
-    .eyebrow { color: var(--green); font: 500 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
-    .availability { display: flex; align-items: center; gap: 9px; margin: 0 0 23px; color: var(--muted); font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-    .availability::before { width: 7px; height: 7px; border-radius: 50%; background: #81a96a; box-shadow: 0 0 0 4px #81a96a22; content: ""; }
-    h1 { margin: 0; font: 500 clamp(54px, 8vw, 90px)/.99 var(--display); letter-spacing: -.075em; }
-    h1 span { color: var(--green); }
-    .role { margin: 22px 0 0; font-weight: 600; }
-    .affiliation { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
-    .summary { max-width: 610px; margin: 23px 0 0; color: #52615b; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 19px; margin-top: 28px; }
-    .button { display: inline-flex; min-height: 44px; align-items: center; gap: 11px; padding: 0 16px; border: 1px solid var(--green); border-radius: 3px; background: var(--green); color: white; font-size: 12px; font-weight: 600; text-decoration: none; transition: .2s ease; }
-    .button:hover { transform: translateY(-2px); background: var(--green-dark); }
-    .text-link { color: var(--ink); font-size: 12px; font-weight: 600; text-decoration: none; }
-    .portrait { position: relative; display: grid; aspect-ratio: 4 / 5; place-items: center; background: radial-gradient(ellipse at 68% 24%, #dce879 0, transparent 40%), linear-gradient(145deg, #74947c, #244b3a 75%); color: var(--white); }
-    .portrait span { font: 500 clamp(90px, 13vw, 130px)/1 var(--display); letter-spacing: -.09em; }
-    .portrait small { position: absolute; right: -14px; bottom: 20px; max-width: 170px; padding: 12px 14px; background: var(--lime); color: var(--ink); font: 10px/1.5 var(--mono); }
-    .hero-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 28px; padding-top: 17px; border-top: 1px solid var(--line); }
-    .hero-meta span { color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }
-    .hero-meta strong { display: block; margin-top: 4px; color: var(--ink); font: 600 12px var(--sans); text-transform: none; }
-    .section { padding: 82px 0; border-top: 1px solid var(--line); }
-    .section-heading { display: grid; grid-template-columns: minmax(220px, .7fr) 1.3fr; align-items: end; gap: 32px; margin-bottom: 38px; }
-    h2 { margin: 8px 0 0; font: 500 clamp(36px, 5vw, 56px)/1.08 var(--display); letter-spacing: -.055em; }
-    .section-heading > p { max-width: 490px; margin: 0 0 3px; color: var(--muted); font-size: 14px; }
-    .bio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
-    .bio-copy { max-width: 520px; color: #53615b; font-size: 14px; }
-    .bio-copy p:first-child { margin-top: 0; color: var(--ink); font: 400 21px/1.5 Georgia, serif; }
-    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; align-content: start; }
-    .fact { padding: 15px 0; border-top: 1px solid var(--line); }
-    .fact span { display: block; margin-bottom: 5px; color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }
-    .fact strong { font-size: 12px; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
-    .card { min-height: 202px; padding: 22px; border: 1px solid var(--line); background: var(--white); }
-    .card-index { color: var(--green); font: 11px var(--mono); }
-    .card h3 { margin: 28px 0 8px; font: 600 18px/1.25 var(--display); letter-spacing: -.03em; }
-    .card p { margin: 0; color: var(--muted); font-size: 12px; }
-    .filters { display: flex; flex-wrap: wrap; gap: 7px; margin: -7px 0 20px; }
-    .filter { padding: 7px 10px; border: 1px solid var(--line); border-radius: 2px; background: transparent; color: var(--muted); font: 10px var(--mono); cursor: pointer; }
-    .filter[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: white; }
-    .publication-list { border-top: 1px solid var(--line); }
-    .publication { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: start; gap: 16px; padding: 19px 0; border-bottom: 1px solid var(--line); }
-    .pub-year { padding-top: 2px; color: var(--muted); font: 11px var(--mono); }
-    .pub-type { color: var(--green); font: 10px var(--mono); text-transform: uppercase; }
-    .publication h3 { margin: 4px 0; font: 600 15px/1.4 var(--display); letter-spacing: -.02em; }
-    .pub-authors, .pub-journal { margin: 0; color: var(--muted); font-size: 11px; }
-    .pub-links a { display: inline-block; padding: 5px 8px; border: 1px solid var(--line); border-radius: 2px; color: var(--ink); font: 10px var(--mono); text-decoration: none; }
-    .pub-links a:hover { border-color: var(--green); color: var(--green); }
-    .project-feature { display: grid; grid-template-columns: .8fr 1.2fr; background: var(--green-dark); color: white; }
-    .project-side { padding: 28px; border-right: 1px solid #ffffff35; }
-    .project-side .eyebrow { color: var(--lime); }
-    .project-status { display: block; margin-top: 32px; color: #d0dfd3; font: 10px var(--mono); }
-    .project-side h3 { margin: 8px 0 0; font: 500 21px/1.3 var(--display); letter-spacing: -.03em; }
-    .project-body { align-self: center; padding: 30px; }
-    .project-body p { margin: 0; color: #e2e8e1; font-size: 13px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
-    .tags span { padding: 5px 8px; border: 1px solid #ffffff55; color: #eff3ea; font: 9px var(--mono); }
-    .past-projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 23px; margin-top: 24px; }
-    .past-project { padding-top: 14px; border-top: 1px solid var(--line); }
-    .past-project time { color: var(--muted); font: 10px var(--mono); }
-    .past-project h3 { margin: 7px 0 4px; font: 600 14px/1.4 var(--display); }
-    .past-project p { margin: 0; color: var(--muted); font-size: 11px; }
-    .course-list { border-top: 1px solid var(--line); }
-    .course { display: grid; grid-template-columns: 86px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); }
-    .course-level { color: var(--muted); font: 9px var(--mono); text-transform: uppercase; }
-    .course h3 { margin: 0; font: 600 13px/1.4 var(--display); }
-    .course a { color: var(--green); font: 9px var(--mono); text-decoration: none; }
-    .timeline { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 28px; }
-    .timeline-item { padding-top: 13px; border-top: 1px solid var(--line); }
-    .timeline-item time { color: var(--green); font: 10px var(--mono); }
-    .timeline-item h3 { margin: 7px 0 3px; font: 600 13px/1.4 var(--display); }
-    .timeline-item p { margin: 0; color: var(--muted); font-size: 11px; }
-    .contact { padding: 75px 0 56px; background: var(--green-dark); color: white; }
-    .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 60px; }
-    .contact .eyebrow { color: var(--lime); }
-    .contact h2 { max-width: 500px; margin: 14px 0 17px; font-size: clamp(40px, 5.5vw, 62px); }
-    .contact-lead { max-width: 430px; color: #d3ded5; font-size: 13px; }
-    .contact-link { display: inline-block; margin-top: 18px; color: var(--lime); font: 13px var(--mono); text-decoration: none; border-bottom: 1px solid #dce87977; }
-    .contact-details { align-self: end; }
-    .contact-line { padding: 13px 0; border-top: 1px solid #ffffff35; }
-    .contact-line > span { display: block; margin-bottom: 5px; color: #b8c8bc; font: 9px var(--mono); text-transform: uppercase; }
-    .contact-line strong { font-size: 12px; font-weight: 500; }
-    .socials { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-    .socials a { padding: 7px 8px; border: 1px solid #ffffff55; border-radius: 2px; color: white; font: 9px var(--mono); text-decoration: none; }
-    .socials a:hover { border-color: var(--lime); color: var(--lime); }
-    footer { padding: 17px 0; background: #19392d; color: #b8c8bc; font: 9px var(--mono); }
-    .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
-    footer a { color: inherit; text-decoration: none; }
-    [hidden] { display: none !important; }
-    :focus-visible { outline: 2px solid #799d56; outline-offset: 4px; }
-    @media (max-width: 820px) {
-      .nav-links { gap: 11px; }
-      .nav-links a { font-size: 10px; }
-      .hero { grid-template-columns: minmax(0, 1fr) 250px; gap: 35px; }
-    }
-    @media (max-width: 680px) {
-      .wrap { width: min(100% - 34px, 530px); }
-      .nav { min-height: 62px; }
-      .menu-toggle { display: inline-block; margin-left: auto; }
-      .nav-links { position: absolute; top: 61px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 7px 17px 14px; border-bottom: 1px solid var(--line); background: var(--paper); }
-      .nav-links.is-open { display: flex; flex-direction: column; }
-      .nav-links a { padding: 9px 2px; font-size: 12px; }
-      .hero { grid-template-columns: 1fr; gap: 28px; padding-block: 34px 58px; }
-      .portrait { width: min(72%, 270px); margin-left: auto; }
-      h1 { font-size: clamp(53px, 13vw, 76px); }
-      .hero-copy { order: 1; }
-      .hero-meta { grid-column: auto; gap: 18px; }
-      .section { padding: 64px 0; }
-      .section-heading { grid-template-columns: 1fr; gap: 13px; margin-bottom: 28px; }
-      .bio-grid, .contact-grid { grid-template-columns: 1fr; gap: 28px; }
-      .cards { grid-template-columns: 1fr; }
-      .card { min-height: 165px; }
-      .card h3 { margin-top: 20px; }
-      .publication { grid-template-columns: 42px minmax(0, 1fr); gap: 10px; }
-      .publication h3 { font-size: 14px; }
-      .pub-links { grid-column: 2; }
-      .project-feature { grid-template-columns: 1fr; }
-      .project-side { border-right: 0; border-bottom: 1px solid #ffffff35; }
-      .project-status { margin-top: 22px; }
-      .project-body { padding: 24px; }
-      .past-projects, .timeline { grid-template-columns: 1fr; gap: 17px; }
-      .course { grid-template-columns: 70px minmax(0, 1fr); gap: 9px; }
-      .course a { grid-column: 2; }
-      .footer-inner { flex-direction: column; gap: 4px; }
-    }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
-  </style>
+  <meta name="theme-color" content="#fbfbf8">
+  <meta name="description" content="Sitio académico de Sergio Antonio Baltierra Valenzuela: investigación, proyectos, publicaciones y docencia." data-en-content="Academic website of Sergio Antonio Baltierra Valenzuela: research, projects, publications, and teaching.">
+  <title data-en="Sergio Baltierra — Academic website">Sergio Baltierra — Sitio académico</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <nav class="nav wrap" aria-label="Navegación principal" data-en-aria-label="Main navigation">
-      <a class="brand" href="#inicio" aria-label="Sergio Baltierra, inicio" data-en-aria-label="Sergio Baltierra, home">
-        <span class="brand-mark" aria-hidden="true">SB</span>
-        <span>Sergio Baltierra</span>
-      </a>
-      <button class="menu-toggle" type="button" aria-label="Abrir menú" data-en-aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button>
-      <div class="nav-links" id="nav-links">
-        <a href="#bio">Bio</a>
-        <a href="#lineas" data-en="Research">Investigación</a>
-        <a href="#proyectos" data-en="Projects">Proyectos</a>
-        <a href="#publicaciones" data-en="Publications">Publicaciones</a>
-        <a href="#docencia" data-en="Teaching">Docencia</a>
-        <a href="#cv">CV</a>
-        <a href="#contacto" data-en="Contact">Contacto</a>
-      </div>
-      <button class="language-toggle" type="button" aria-label="Cambiar idioma a inglés" aria-pressed="false">EN</button>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero wrap" id="inicio" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="availability" data-en="Portfolio · Chile">Portafolio · Chile</p>
-        <h1 id="hero-title">Sergio Antonio<br><span>Baltierra Valenzuela</span></h1>
-        <p class="role" data-en="University lecturer · PhD candidate · Researcher">Docente universitario · Doctorando · Investigador</p>
-        <p class="affiliation" data-en="Universidad Católica del Maule · Universidad Nacional de La Plata">Universidad Católica del Maule · Universidad Nacional de La Plata</p>
-        <p class="summary" data-en="I work across artificial intelligence, computer vision, high-performance computing, and engineering education. My research connects machine-learning methods with applications in biotechnology, agriculture, and human-computer interaction.">Trabajo en inteligencia artificial, visión por computador, computación de alto rendimiento y educación en ingeniería. Mi investigación conecta métodos de aprendizaje automático con aplicaciones en biotecnología, agricultura e interacción persona-computador.</p>
-        <div class="actions">
-          <a class="button" href="#proyectos"><span data-en="Explore projects">Explorar proyectos</span> <span aria-hidden="true">↘</span></a>
-          <a class="text-link" href="#publicaciones" data-en="View publications ↓">Ver publicaciones ↓</a>
+  <header class="site-header">
+    <div class="page header-inner">
+      <a class="site-name" href="#inicio" aria-label="Sergio Baltierra, inicio" data-en-aria-label="Sergio Baltierra, home">Sergio Baltierra</a>
+      <div class="header-right">
+        <button class="control-button menu-button" type="button" aria-label="Abrir menú" data-en-aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><span aria-hidden="true">☰</span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal" data-en-aria-label="Main navigation">
+          <a href="#bio">Bio</a>
+          <a href="#lineas" data-en="Research">Investigación</a>
+          <a href="#proyectos" data-en="Projects">Proyectos</a>
+          <a href="#publicaciones" data-en="Publications">Publicaciones</a>
+          <a href="#docencia" data-en="Teaching">Docencia</a>
+          <a href="#contacto" data-en="Contact">Contacto</a>
+        </nav>
+        <div class="controls">
+          <button class="control-button language-button" type="button" aria-label="Cambiar idioma a inglés" aria-pressed="false">EN</button>
+          <button class="control-button theme-button" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false"><span class="control-icon" aria-hidden="true">◐</span><span class="theme-label" data-en="Dark">Oscuro</span></button>
         </div>
       </div>
-      <!-- <div class="portrait" role="img" aria-label="Monograma de Sergio Baltierra" data-en-aria-label="Sergio Baltierra monogram">
-        <span aria-hidden="true">SB</span>
-        <small data-en="Professional photo not included in the CV">Fotografía profesional no incluida en el CV</small>
-      </div> -->
-      <div class="hero-meta" aria-label="Resumen profesional" data-en-aria-label="Professional summary">
-        <span><span data-en="Focus">Enfoque</span><strong data-en="AI · Computer vision · Engineering education">IA · Visión por computador · Educación en ingeniería</strong></span>
-        <span><span data-en="Location">Ubicación</span><strong data-en="Talca, Chile">Talca, Chile</strong></span>
-        <span><span data-en="Experience">Experiencia</span><strong data-en="10+ years in computing and teaching">Más de 10 años en computación y docencia</strong></span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="intro" id="inicio" aria-labelledby="page-title">
+      <div class="portrait" role="img" aria-label="Monograma SB de Sergio Baltierra" data-en-aria-label="SB monogram for Sergio Baltierra">SB</div>
+      <div class="intro-copy">
+        <h1 id="page-title">Sergio Antonio Baltierra Valenzuela</h1>
+        <p class="intro-role" data-en="University lecturer · PhD candidate · Researcher">Docente universitario · Doctorando · Investigador</p>
+        <p data-en="I am a doctoral candidate in Engineering at Universidad Católica del Maule and a PhD student in Natural Sciences at Universidad Nacional de La Plata. My work brings together artificial intelligence, computer vision, scientific computing, and engineering education.">Soy candidato a Doctor en Ingeniería por la Universidad Católica del Maule y estudiante del Doctorado en Ciencias Naturales de la Universidad Nacional de La Plata. Mi trabajo reúne inteligencia artificial, visión por computador, computación científica y educación en ingeniería.</p>
+        <p data-en="I have more than ten years of experience in software development, university teaching, and applied research, collaborating on projects in biotechnology, agriculture, and human-computer interaction.">Cuento con más de diez años de experiencia en desarrollo de software, docencia universitaria e investigación aplicada, y he colaborado en proyectos de biotecnología, agricultura e interacción persona-computador.</p>
       </div>
     </section>
 
     <section class="section" id="bio" aria-labelledby="bio-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <div><span class="eyebrow" data-en="01 / Profile">01 / Perfil</span><h2 id="bio-title" data-en="Biography">Biografía</h2></div>
-          <p data-en="Lecturer and researcher with more than ten years of experience across software development, university teaching, and applied research.">Docente e investigador con más de diez años de experiencia en desarrollo de software, docencia universitaria e investigación aplicada.</p>
-        </div>
-        <div class="bio-grid">
-          <div class="bio-copy">
-            <p data-en="I am a university lecturer, doctoral candidate in Engineering at Universidad Católica del Maule, and doctoral student in Natural Sciences at Universidad Nacional de La Plata. I hold an MSc in Computer Science from UCM.">Soy docente universitario, candidato a Doctor en Ingeniería por la Universidad Católica del Maule y estudiante del Doctorado en Ciencias Naturales de la Universidad Nacional de La Plata. Tengo un Magíster en Ciencias de la Computación de la UCM.</p>
-            <p data-en="My research and professional experience span artificial intelligence, machine learning, computer vision, high-performance computing, software engineering, and engineering education. I have worked on projects in biotechnology and agriculture, as well as human-computer interaction and service-learning.">Mi experiencia académica y profesional abarca inteligencia artificial, aprendizaje automático, visión por computador, computación de alto rendimiento, ingeniería de software y educación en ingeniería. He trabajado en proyectos de biotecnología y agricultura, además de interacción persona-computador y aprendizaje-servicio.</p>
-            <p data-en="Alongside research, I have taught undergraduate and graduate courses at universities and technical institutions in Chile, coordinated internships and degree projects, and led software development work.">Junto a la investigación, he dictado cursos de pregrado y posgrado en universidades e instituciones técnicas de Chile, coordinado prácticas y procesos de titulación, y dirigido proyectos de desarrollo de software.</p>
-          </div>
-          <div class="facts">
-            <div class="fact"><span data-en="Current roles">Cargos actuales</span><strong data-en="Part-time lecturer · PhD candidate">Docente part-time · Candidato a doctor</strong></div>
-            <div class="fact"><span data-en="Institutions">Instituciones</span><strong>UCM · UNLP · UTalca · CFT San Agustín</strong></div>
-            <div class="fact"><span data-en="Research field">Área de investigación</span><strong data-en="Computer science and engineering">Computación e ingeniería</strong></div>
-            <div class="fact"><span data-en="Languages">Idiomas</span><strong data-en="Spanish · English">Español · Inglés</strong></div>
-          </div>
-        </div>
-      </div>
+      <h2 id="bio-title" data-en="About">Sobre mí</h2>
+      <p data-en="I hold an MSc in Computer Science from Universidad Católica del Maule, where I also completed my undergraduate studies in Civil Computer Engineering and Engineering Sciences. Alongside my research, I teach undergraduate and graduate courses at universities and technical institutions in Chile.">Tengo un Magíster en Ciencias de la Computación de la Universidad Católica del Maule, donde también cursé Ingeniería Civil Informática y la Licenciatura en Ciencias de la Ingeniería. Junto a la investigación, dicto cursos de pregrado y posgrado en universidades e instituciones técnicas de Chile.</p>
+      <p data-en="My academic interests include machine learning, image analysis, high-performance computing, software engineering, and active-learning methods such as service-learning and challenge-based learning.">Mis intereses académicos incluyen aprendizaje automático, análisis de imágenes, computación de alto rendimiento, ingeniería de software y metodologías de aprendizaje activo como aprendizaje-servicio y aprendizaje basado en desafíos.</p>
     </section>
 
     <section class="section" id="lineas" aria-labelledby="research-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <div><span class="eyebrow" data-en="02 / Topics">02 / Temas</span><h2 id="research-title" data-en="Research interests">Líneas de investigación</h2></div>
-          <p data-en="Research topics developed through academic work, applied projects, and interdisciplinary collaboration.">Temas desarrollados en el trabajo académico, proyectos aplicados y colaboración interdisciplinaria.</p>
-        </div>
-        <div class="cards">
-          <article class="card"><span class="card-index">01 — IA</span><h3 data-en="Artificial intelligence and machine learning">Inteligencia artificial y aprendizaje automático</h3><p data-en="Machine-learning methods for image analysis, DNA-related research, and applications in biotechnology and agriculture.">Métodos de aprendizaje automático para análisis de imágenes, investigación relacionada con ADN y aplicaciones en biotecnología y agricultura.</p></article>
-          <article class="card"><span class="card-index">02 — HPC</span><h3 data-en="High-performance and scientific computing">Computación de alto rendimiento y científica</h3><p data-en="Parallel GPU and multithreaded CPU programming, algorithms, image processing, and scientific software.">Programación paralela en GPU y multihilos en CPU, algoritmos, procesamiento de imágenes y software científico.</p></article>
-          <article class="card"><span class="card-index">03 — EDU</span><h3 data-en="Software engineering and engineering education">Ingeniería de software y educación en ingeniería</h3><p data-en="Human-computer interaction, software quality, service-learning, challenge-based learning, and university teaching.">Interacción persona-computador, calidad de software, aprendizaje-servicio, aprendizaje basado en desafíos y docencia universitaria.</p></article>
-        </div>
-      </div>
+      <h2 id="research-title" data-en="Research interests">Líneas de investigación</h2>
+      <ul class="research-list">
+        <li data-en="Artificial intelligence and machine learning for image analysis, biotechnology, and agricultural applications.">Inteligencia artificial y aprendizaje automático para análisis de imágenes, biotecnología y aplicaciones agrícolas.</li>
+        <li data-en="High-performance and scientific computing, parallel GPU programming, multithreaded CPU programming, and algorithms.">Computación de alto rendimiento y científica, programación paralela en GPU, multihilos en CPU y algoritmos.</li>
+        <li data-en="Software engineering, human-computer interaction, software quality, and digital transformation.">Ingeniería de software, interacción persona-computador, calidad de software y transformación digital.</li>
+        <li data-en="Engineering education, service-learning, challenge-based learning, and university teaching.">Educación en ingeniería, aprendizaje-servicio, aprendizaje basado en desafíos y docencia universitaria.</li>
+      </ul>
     </section>
 
     <section class="section" id="proyectos" aria-labelledby="projects-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <div><span class="eyebrow" data-en="03 / Selected work">03 / Trabajo seleccionado</span><h2 id="projects-title" data-en="Projects">Proyectos</h2></div>
-          <p data-en="Selected research and applied projects, including their context, dates, and documented funding.">Selección de proyectos de investigación y aplicación, con contexto, fechas y financiamiento indicado en el CV.</p>
-        </div>
-        <article class="project-feature">
-          <div class="project-side">
-            <span class="eyebrow" data-en="Current research project">Proyecto de investigación actual</span>
-            <span class="project-status" data-en="April 2024 — present">Abril 2024 — presente</span>
-            <h3 data-en="Generating a person’s face from DNA using machine learning and artificial intelligence">Generación del rostro de una persona a partir de su ADN mediante aprendizaje automático e inteligencia artificial</h3>
-          </div>
-          <div class="project-body">
-            <p data-en="Research at Universidad Católica del Maule exploring machine-learning and AI techniques for generating facial appearance from DNA. The CV does not specify the grant or Sergio’s role in the project.">Investigación en la Universidad Católica del Maule que explora técnicas de aprendizaje automático e IA para generar el aspecto facial a partir del ADN. El CV no especifica el fondo ni el rol de Sergio en el proyecto.</p>
-            <div class="tags"><span>Universidad Católica del Maule</span><span data-en="Funding not specified in the CV">Financiamiento no especificado en el CV</span></div>
-          </div>
+      <h2 id="projects-title" data-en="Selected research and applied projects">Proyectos de investigación y aplicación</h2>
+      <p class="section-lead" data-en="A selection of current and previous work. Funding and roles are identified only where stated in the CV.">Selección de proyectos actuales y anteriores. El financiamiento y los roles se indican solo cuando constan en el CV.</p>
+      <div class="project-list">
+        <article class="project current">
+          <h3 data-en="Generating a person’s face from DNA using machine learning and artificial intelligence">Generación del rostro de una persona a partir de su ADN mediante aprendizaje automático e inteligencia artificial</h3>
+          <span class="item-meta" data-en="April 2024 — present · Universidad Católica del Maule">Abril 2024 — presente · Universidad Católica del Maule</span>
+          <p data-en="Research exploring machine-learning and AI techniques to generate a person’s facial appearance from DNA. The CV does not specify funding or Sergio’s role in the project.">Investigación que explora técnicas de aprendizaje automático e IA para generar el aspecto facial de una persona a partir de su ADN. El CV no especifica financiamiento ni el rol de Sergio en el proyecto.</p>
         </article>
-        <div class="past-projects">
-          <article class="past-project"><time data-en="March — December 2023">Marzo — diciembre de 2023</time><h3 data-en="Smart-glasses pilot to support apple harvesting with computer vision and AI">Sistema piloto en lentes inteligentes para apoyar la cosecha de manzanas con visión por computador e IA</h3><p>Universidad Autónoma de Chile · <span data-en="Funding not specified">Financiamiento no especificado</span></p></article>
-          <article class="past-project"><time data-en="January 2021 — December 2022">Enero 2021 — diciembre de 2022</time><h3>FIC OkFruitApp</h3><p data-en="Image-analysis consultant · Universidad Autónoma de Chile">Consultor en análisis de imágenes · Universidad Autónoma de Chile</p></article>
-          <article class="past-project"><time data-en="May 2017 — May 2018 · CORFO-funded">Mayo 2017 — mayo de 2018 · CORFO</time><h3 data-en="Automated reading of apple maturity indices">Automatización de lectura de índices de madurez en manzanas</h3><p>Proyecto 17PIRE-72192 · Centro de Pomáceas, Universidad de Talca</p></article>
-          <article class="past-project"><time data-en="March 2013 — April 2014">Marzo 2013 — abril de 2014</time><h3>ACODC · Detección de contornos con Ant Colony System</h3><p>Proyecto de investigación y tesis de magíster · Universidad Católica del Maule</p></article>
-        </div>
+        <article class="project">
+          <h3 data-en="Smart-glasses pilot to support apple harvesting using computer vision and AI">Sistema piloto en lentes inteligentes para apoyar la cosecha de manzanas mediante visión por computador e IA</h3>
+          <span class="item-meta" data-en="March — December 2023 · Universidad Autónoma de Chile">Marzo — diciembre de 2023 · Universidad Autónoma de Chile</span>
+        </article>
+        <article class="project">
+          <h3>FIC OkFruitApp</h3>
+          <span class="item-meta" data-en="January 2021 — December 2022 · Universidad Autónoma de Chile">Enero 2021 — diciembre de 2022 · Universidad Autónoma de Chile</span>
+          <p data-en="Integrated quality-control system for cherries and blueberries using image analysis and artificial intelligence. Role: image-analysis consultant.">Sistema integrado de control de calidad de cerezas y arándanos mediante análisis de imágenes e inteligencia artificial. Rol: consultor en análisis de imágenes.</p>
+        </article>
+        <article class="project">
+          <h3 data-en="Automated reading of apple maturity indices · Project 17PIRE-72192">Automatización de lectura de índices de madurez en manzanas · Proyecto 17PIRE-72192</h3>
+          <span class="item-meta" data-en="May 2017 — May 2018 · CORFO · Centro de Pomáceas, Universidad de Talca">Mayo 2017 — mayo de 2018 · CORFO · Centro de Pomáceas, Universidad de Talca</span>
+          <p data-en="Image-processing algorithms developed with open-source tools, under the technical supervision of Centro de Pomáceas.">Desarrollo de algoritmos de procesamiento de imágenes con herramientas abiertas, bajo la supervisión técnica del Centro de Pomáceas.</p>
+        </article>
+        <article class="project">
+          <h3>ACODC · <span data-en="Edge detection in images with multiplicative noise">Detección de contornos en imágenes con ruido multiplicativo</span></h3>
+          <span class="item-meta" data-en="March 2013 — April 2014 · Universidad Católica del Maule">Marzo de 2013 — abril de 2014 · Universidad Católica del Maule</span>
+          <p data-en="Research and master’s thesis project applying the Ant Colony System algorithm to edge detection.">Proyecto de investigación y tesis de magíster que aplicó el algoritmo Ant Colony System a la detección de contornos.</p>
+        </article>
       </div>
     </section>
 
     <section class="section" id="publicaciones" aria-labelledby="publications-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <div><span class="eyebrow" data-en="04 / Output">04 / Producción</span><h2 id="publications-title" data-en="Selected publications">Publicaciones seleccionadas</h2></div>
-          <p data-en="Articles and conference papers with direct DOI links.">Artículos y trabajos de conferencia con enlaces directos a sus DOI.</p>
-        </div>
-        <div class="filters" role="group" aria-label="Filtrar publicaciones" data-en-aria-label="Filter publications">
-          <button class="filter" type="button" data-filter="all" aria-pressed="true" data-es="Todas" data-en="All">Todas</button>
-          <button class="filter" type="button" data-filter="revista" aria-pressed="false" data-es="Revistas" data-en="Journals">Revistas</button>
-          <button class="filter" type="button" data-filter="conferencia" aria-pressed="false" data-es="Conferencias" data-en="Conferences">Conferencias</button>
-        </div>
-        <div class="publication-list">
-          <article class="publication" data-type="conferencia"><time class="pub-year">2026</time><div><span class="pub-type" data-en="Conference paper · Co-author">Conferencia · Coautor</span><h3>Unsupervised Clustering to Segment Patient Experience Under Waiting and Access Constraints</h3><p class="pub-authors">Silva-Aravena, F.; Morales, J.; Sáez, P.; Cornide-Reyes, H.; Baltierra, S.</p><p class="pub-journal">Social Computing and Social Media · HCII 2026</p></div><div class="pub-links"><a href="https://doi.org/10.1007/978-3-032-31418-5_29" target="_blank" rel="noreferrer">DOI ↗</a></div></article>
-          <article class="publication" data-type="conferencia"><time class="pub-year">2026</time><div><span class="pub-type" data-en="Conference paper · Co-author">Conferencia · Coautor</span><h3>RF and ELM Applied to Predicting Hair Color Using DNA</h3><p class="pub-authors">Nowik, N.; Baltierra, S.; Hohl, D. M.; Martínez, C. A.; et al.</p><p class="pub-journal">44th International Conference of the Chilean Computer Science Society (SCCC)</p></div><div class="pub-links"><a href="https://doi.org/10.1109/SCCC67219.2025.11420801" target="_blank" rel="noreferrer">DOI ↗</a></div></article>
-          <article class="publication" data-type="conferencia"><time class="pub-year">2026</time><div><span class="pub-type" data-en="Conference paper · Co-author">Conferencia · Coautor</span><h3>Key Factors in Patient Satisfaction: A Random Forest Strategy</h3><p class="pub-authors">Silva-Aravena, F.; Morales, J.; Sáez, P.; Baltierra, S.; Cornide-Reyes, H.</p><p class="pub-journal">HCI International 2025 · Lecture Notes in Computer Science</p></div><div class="pub-links"><a href="https://doi.org/10.1007/978-3-032-12801-0_19" target="_blank" rel="noreferrer">DOI ↗</a></div></article>
-          <article class="publication" data-type="conferencia"><time class="pub-year">2024</time><div><span class="pub-type" data-en="Conference paper · Co-author">Conferencia · Coautor</span><h3>Improving UX in Digital Transformation Projects Through Lean Principles</h3><p class="pub-authors">Cornide-Reyes, H.; Durán, C.; Baltierra, S.; Silva-Aravena, F.; Morales, J.</p><p class="pub-journal">International Conference on Human-Computer Interaction 2024</p></div><div class="pub-links"><a href="https://doi.org/10.1007/978-3-031-61281-7_11" target="_blank" rel="noreferrer">DOI ↗</a></div></article>
-          <article class="publication" data-type="conferencia"><time class="pub-year">2023</time><div><span class="pub-type" data-en="Conference paper · First author">Conferencia · Primer autor</span><h3>From the Classroom to the Community: In Search of the Integration of Service-Learning with Software Engineering</h3><p class="pub-authors">Baltierra, S.; Valdés, Y.; Morales, J.</p><p class="pub-journal">IEEE CHILECON 2023</p></div><div class="pub-links"><a href="https://doi.org/10.1109/CHILECON60335.2023.10418748" target="_blank" rel="noreferrer">DOI ↗</a></div></article>
-          <article class="publication" data-type="revista"><time class="pub-year">2022</time><div><span class="pub-type" data-en="Journal article · First author">Revista · Primer autor</span><h3>A Proposal of Edge Detection in Images with Multiplicative Noise Using the Ant Colony System Algorithm</h3><p class="pub-authors">Baltierra, S.; Valdebenito, J.; Mora, M.</p><p class="pub-journal"><em>Engineering Applications of Artificial Intelligence</em></p></div><div class="pub-links"><a href="https://doi.org/10.1016/j.engappai.2022.104715" target="_blank" rel="noreferrer">DOI ↗</a></div></article>
-          <article class="publication" data-type="conferencia"><time class="pub-year">2022</time><div><span class="pub-type" data-en="Conference paper · Co-author">Conferencia · Coautor</span><h3>Virtual Reality and Augmented Reality Applied to E-Commerce: A Literature Review</h3><p class="pub-authors">Morales, J.; Silva-Aravena, F.; Valdés, Y.; Baltierra, S.</p><p class="pub-journal">Iberoamerican Workshop on Human-Computer Interaction</p></div><div class="pub-links"><a href="https://doi.org/10.1007/978-3-031-24709-5_15" target="_blank" rel="noreferrer">DOI ↗</a></div></article>
-          <article class="publication" data-type="conferencia"><time class="pub-year">2021</time><div><span class="pub-type" data-en="Conference paper · First author">Conferencia · Primer autor</span><h3>Edge Detection in Images with Multiplicative Noise by Using Ant Colony System</h3><p class="pub-authors">Baltierra, S.; Mora, M.</p><p class="pub-journal">26th Interdisciplinary Scientific Conference Mittweida</p></div><div class="pub-links"><a href="https://doi.org/10.48446/opus-12605" target="_blank" rel="noreferrer">DOI ↗</a></div></article>
-          <article class="publication" data-type="conferencia"><time class="pub-year">2014</time><div><span class="pub-type" data-en="Conference paper · Co-author">Conferencia · Coautor</span><h3>Combining Environmental Information from Multiple and Disparate Data Sources for Minimum Temperature Prediction</h3><p class="pub-authors">Hernández, S.; Baltierra, S.; Becerra, G.; Sallis, P.</p></div><div class="pub-links"><a href="https://doi.org/10.1049/14.2014.0011" target="_blank" rel="noreferrer">DOI ↗</a></div></article>
-        </div>
-        <p class="pub-journal" style="margin-top:16px" data-en="Open-access PDFs, code, and datasets are not linked because they are not listed in the CV.">No se enlazan PDF abiertos, código ni datos porque no están indicados en el CV.</p>
+      <h2 id="publications-title" data-en="Selected publications">Publicaciones seleccionadas</h2>
+      <div class="publication-tools" role="group" aria-label="Filtrar publicaciones por tipo" data-en-aria-label="Filter publications by type">
+        <button class="filter-button" type="button" data-filter="all" aria-pressed="true" data-en="All">Todas</button>
+        <button class="filter-button" type="button" data-filter="journal" aria-pressed="false" data-en="Journal articles">Artículos de revista</button>
+        <button class="filter-button" type="button" data-filter="conference" aria-pressed="false" data-en="Conference papers">Artículos de conferencia</button>
       </div>
+      <div class="publication-list">
+        <article class="publication" data-type="conference">
+          <time class="pub-year" datetime="2026">2026</time>
+          <div><h3 class="pub-title">Unsupervised Clustering to Segment Patient Experience Under Waiting and Access Constraints</h3><p class="pub-details">Silva-Aravena, F.; Morales, J.; Sáez, P.; Cornide-Reyes, H.; Baltierra, S. · <em>Social Computing and Social Media, HCII 2026</em></p></div>
+          <div class="pub-links"><a href="https://doi.org/10.1007/978-3-032-31418-5_29">DOI</a></div>
+        </article>
+        <article class="publication" data-type="conference">
+          <time class="pub-year" datetime="2026">2026</time>
+          <div><h3 class="pub-title">RF and ELM Applied to Predicting Hair Color Using DNA</h3><p class="pub-details">Nowik, N.; Baltierra, S.; Hohl, D. M.; Martínez, C. A.; et al. · 44th International Conference of the Chilean Computer Science Society (SCCC)</p></div>
+          <div class="pub-links"><a href="https://doi.org/10.1109/SCCC67219.2025.11420801">DOI</a></div>
+        </article>
+        <article class="publication" data-type="conference">
+          <time class="pub-year" datetime="2026">2026</time>
+          <div><h3 class="pub-title">Key Factors in Patient Satisfaction: A Random Forest Strategy</h3><p class="pub-details">Silva-Aravena, F.; Morales, J.; Sáez, P.; Baltierra, S.; Cornide-Reyes, H. · <em>HCI International 2025 – Late Breaking Papers</em></p></div>
+          <div class="pub-links"><a href="https://doi.org/10.1007/978-3-032-12801-0_19">DOI</a></div>
+        </article>
+        <article class="publication" data-type="conference">
+          <time class="pub-year" datetime="2024">2024</time>
+          <div><h3 class="pub-title">Improving UX in Digital Transformation Projects Through Lean Principles</h3><p class="pub-details">Cornide-Reyes, H.; Durán, C.; Baltierra, S.; Silva-Aravena, F.; Morales, J. · <em>International Conference on Human-Computer Interaction</em></p></div>
+          <div class="pub-links"><a href="https://doi.org/10.1007/978-3-031-61281-7_11">DOI</a></div>
+        </article>
+        <article class="publication" data-type="conference">
+          <time class="pub-year" datetime="2023">2023</time>
+          <div><h3 class="pub-title">From the Classroom to the Community: In Search of the Integration of Service-Learning with Software Engineering</h3><p class="pub-details">Baltierra, S.; Valdés, Y.; Morales, J. · <em>IEEE CHILECON</em></p></div>
+          <div class="pub-links"><a href="https://doi.org/10.1109/CHILECON60335.2023.10418748">DOI</a></div>
+        </article>
+        <article class="publication" data-type="journal">
+          <time class="pub-year" datetime="2022">2022</time>
+          <div><h3 class="pub-title">A Proposal of Edge Detection in Images with Multiplicative Noise Using the Ant Colony System Algorithm</h3><p class="pub-details">Baltierra, S.; Valdebenito, J.; Mora, M. · <em>Engineering Applications of Artificial Intelligence</em></p></div>
+          <div class="pub-links"><a href="https://doi.org/10.1016/j.engappai.2022.104715">DOI</a></div>
+        </article>
+        <article class="publication" data-type="conference">
+          <time class="pub-year" datetime="2022">2022</time>
+          <div><h3 class="pub-title">Virtual Reality and Augmented Reality Applied to E-Commerce: A Literature Review</h3><p class="pub-details">Morales, J.; Silva-Aravena, F.; Valdés, Y.; Baltierra, S. · <em>Iberoamerican Workshop on Human-Computer Interaction</em></p></div>
+          <div class="pub-links"><a href="https://doi.org/10.1007/978-3-031-24709-5_15">DOI</a></div>
+        </article>
+        <article class="publication" data-type="conference">
+          <time class="pub-year" datetime="2021">2021</time>
+          <div><h3 class="pub-title">Edge Detection in Images with Multiplicative Noise by Using Ant Colony System</h3><p class="pub-details">Baltierra, S.; Mora, M. · <em>26th Interdisciplinary Scientific Conference Mittweida</em></p></div>
+          <div class="pub-links"><a href="https://scholar.archive.org/work/oyqkoof74jgzdmp4iou46qx34m/access/wayback/https://monami.hs-mittweida.de/frontdoor/deliver/index/docId/12605/file/Sergio_Baltierra_paper.pdf">PDF</a></div>
+        </article>
+        <article class="publication" data-type="conference">
+          <time class="pub-year" datetime="2014">2014</time>
+          <div><h3 class="pub-title">Combining Environmental Information from Multiple and Disparate Data Sources for Minimum Temperature Prediction</h3><p class="pub-details">Hernández, S.; Baltierra, S.; Becerra, G.; Sallis, P.</p></div>
+          <div class="pub-links"><a href="https://doi.org/10.1049/14.2014.0011">DOI</a></div>
+        </article>
+      </div>
+      <p class="pub-details" style="margin-top:11px" data-en="Open-access PDFs, code, and datasets are not linked because they are not listed in the CV.">No se enlazan PDF abiertos, código ni datos porque no están indicados en el CV.</p>
     </section>
 
     <section class="section" id="docencia" aria-labelledby="teaching-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <div><span class="eyebrow" data-en="05 / Education">05 / Formación</span><h2 id="teaching-title" data-en="Teaching">Docencia</h2></div>
-          <p data-en="University and technical education in computing, software engineering, and digital skills.">Docencia universitaria y técnica en computación, ingeniería de software y competencias digitales.</p>
-        </div>
-        <div class="course-list">
-          <article class="course"><span class="course-level" data-en="Undergraduate">Pregrado</span><h3 data-en="User Interfaces · Universidad de Talca">Interfaces de Usuario · Universidad de Talca</h3><span data-en="August 2026 — present">Agosto 2026 — presente</span></article>
-          <article class="course"><span class="course-level" data-en="Technical">Técnico</span><h3 data-en="Programming · Web Components · Requirements Engineering · CFT San Agustín">Programación · Componentes Web · Gestión de Requerimientos · CFT San Agustín</h3><span data-en="March 2026 — present">Marzo 2026 — presente</span></article>
-          <article class="course"><span class="course-level" data-en="Undergraduate">Pregrado</span><h3 data-en="Digital Skills Workshops · Universidad Autónoma de Chile">Talleres de Competencias Digitales · Universidad Autónoma de Chile</h3><span data-en="April 2025 — present">Abril 2025 — presente</span></article>
-          <article class="course"><span class="course-level" data-en="Undergrad / grad">Pregrado / posgrado</span><h3 data-en="High-Performance Programming · Theory of Computation · Operating Systems · UCM">Programación de Alto Rendimiento · Teoría de la Computación · Sistemas Operativos · UCM</h3><span data-en="March 2024 — present">Marzo 2024 — presente</span></article>
-          <article class="course"><span class="course-level" data-en="Undergraduate">Pregrado</span><h3 data-en="Software Engineering · Algorithms · Databases · Web Development">Ingeniería de Software · Algoritmos · Bases de Datos · Desarrollo Web</h3><span data-en="Universidad Autónoma de Chile · 2019–2024">Universidad Autónoma de Chile · 2019–2024</span></article>
-        </div>
-      </div>
+      <h2 id="teaching-title" data-en="Teaching">Docencia</h2>
+      <p data-en="I teach computing, software engineering, and digital-skills courses at universities and technical institutions in Chile.">Dicto cursos de computación, ingeniería de software y competencias digitales en universidades e instituciones técnicas de Chile.</p>
+      <ul class="teaching-list">
+        <li><strong data-en="Universidad Católica del Maule">Universidad Católica del Maule</strong> · <span data-en="Undergraduate and graduate courses: High-Performance Programming; Theory of Computation; Operating Systems (lab); Computing I; Information Systems II (March 2024–present)">Cursos de pregrado y posgrado: Programación de Alto Rendimiento; Teoría de la Computación; Sistemas Operativos (laboratorio); Computación I; Sistemas de Información II (marzo de 2024–presente)</span></li>
+        <li><strong data-en="Universidad Autónoma de Chile">Universidad Autónoma de Chile</strong> · <span data-en="Full-time lecturer and Internship and Graduation Coordinator: Project Management, Algorithms, Databases I and II, Software Engineering I and II, Business Consulting, Specialization I, Web Application Development, Software Quality, Operating Systems, Systems Workshops, Multimedia Workshop, and Data Structures TA (May 2019–January 2024)">Docente de jornada completa y coordinador de Prácticas y Titulación: Administración de Proyectos, Análisis de Algoritmos, Bases de Datos I y II, Ingeniería de Software I y II, Consultoría de Empresas, Especialidad I, Desarrollo de Aplicaciones Web, Calidad de Software, Sistemas Operativos, Talleres de Sistemas, Taller de Multimedios y ayudantía de Estructura de Datos (mayo de 2019–enero de 2024)</span></li>
+        <li><strong data-en="Universidad de Talca">Universidad de Talca</strong> · <span data-en="Technology Services Management; Software Engineering; Service Quality Assurance; Software Analysis and Design; Information Systems Design and Development (March 2015–April 2019)">Gestión de Servicios Tecnológicos; Ingeniería de Software; Aseguramiento de Calidad de Servicios; Análisis y Diseño de Software; Diseño y Desarrollo de Sistemas de Información (marzo de 2015–abril de 2019)</span></li>
+        <li><strong data-en="Universidad Autónoma de Chile">Universidad Autónoma de Chile</strong> · <span data-en="Calculus II (May–July 2013)">Cálculo II (mayo–julio de 2013)</span></li>
+        <li><strong data-en="Universidad Católica del Maule">Universidad Católica del Maule</strong> · <span data-en="Programming Languages; Computer Architecture Labs I and II; GNU/Linux (April 2012–July 2015)">Lenguaje de Programación; Laboratorios de Arquitectura de Computadores I y II; GNU/Linux (abril de 2012–julio de 2015)</span></li>
+      </ul>
     </section>
 
-    <section class="section" id="cv" aria-labelledby="cv-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <div><span class="eyebrow" data-en="06 / Background">06 / Trayectoria</span><h2 id="cv-title" data-en="Academic background">Formación académica</h2></div>
-          <p data-en="Selected degrees and academic awards. The full CV is kept separately and is not published on this portfolio.">Grados y reconocimientos académicos seleccionados. El CV completo se conserva por separado y no se publica en este portafolio.</p>
-        </div>
-        <div class="timeline">
-          <article class="timeline-item"><time data-en="2026 — Present">2026 — presente</time><h3 data-en="PhD student in Natural Sciences">Estudiante de Doctorado en Ciencias Naturales</h3><p>Universidad Nacional de La Plata · Argentina</p></article>
-          <article class="timeline-item"><time data-en="2024 — Present">2024 — presente</time><h3 data-en="PhD candidate in Engineering · Intelligent Systems and Pattern Recognition">Candidato a Doctor en Ingeniería · Sistemas Inteligentes y Reconocimiento de Patrones</h3><p>Universidad Católica del Maule · Talca, Chile</p></article>
-          <article class="timeline-item"><time>2012 — 2014</time><h3 data-en="MSc in Computer Science">Magíster en Ciencias de la Computación</h3><p>Universidad Católica del Maule</p></article>
-          <article class="timeline-item"><time>2004 — 2011</time><h3 data-en="Civil Computer Engineering · Bachelor of Engineering Sciences">Ingeniería Civil Informática · Licenciatura en Ciencias de la Ingeniería</h3><p>Universidad Católica del Maule</p></article>
-          <article class="timeline-item"><time>2024 — 2026</time><h3 data-en="UCM Doctoral Scholarship">Beca Doctoral UCM</h3><p data-en="Doctoral Program in Engineering · Universidad Católica del Maule">Doctorado en Ingeniería · Universidad Católica del Maule</p></article>
-          <article class="timeline-item"><time>2015</time><h3 data-en="Academic performance award · MSc in Computer Science">Reconocimiento al rendimiento académico · Magíster en Ciencias de la Computación</h3><p>Universidad Católica del Maule</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contacto" aria-labelledby="contact-title">
-      <div class="wrap contact-grid">
-        <div>
-          <span class="eyebrow" data-en="07 / Get in touch">07 / Contacto</span>
-          <h2 id="contact-title" data-en="Good questions are best explored together.">Las buenas preguntas se trabajan en equipo.</h2>
-          <p class="contact-lead" data-en="Available for research collaborations, talks, teaching, and student mentorship.">Disponible para colaboraciones de investigación, charlas, docencia y orientación de estudiantes.</p>
-          <a class="contact-link" href="https://cl.linkedin.com/in/sergiobaltierra" target="_blank" rel="noreferrer">LinkedIn · Sergio Baltierra ↗</a>
-        </div>
-        <div class="contact-details">
-          <div class="contact-line"><span data-en="Location">Ubicación</span><strong data-en="Talca, Chile · Office details not listed">Talca, Chile · Oficina no especificada</strong></div>
-          <div class="contact-line"><span data-en="Academic affiliations">Afiliaciones académicas</span><strong>Universidad Católica del Maule · Universidad Nacional de La Plata</strong></div>
-          <div class="contact-line">
-            <span data-en="Academic and professional profiles">Perfiles académicos y profesionales</span>
-            <div class="socials">
-              <a href="https://orcid.org/0000-0001-8885-9116" target="_blank" rel="noreferrer">ORCID ↗</a>
-              <a href="https://scholar.google.com/citations?user=TBuha_cAAAAJ&amp;hl=es" target="_blank" rel="noreferrer">Scholar ↗</a>
-              <a href="https://www.scopus.com/authid/detail.uri?authorId=56899069400" target="_blank" rel="noreferrer">Scopus ↗</a>
-              <a href="https://www.researchgate.net/profile/Sergio_Antonio_Baltierra_Valenzuela" target="_blank" rel="noreferrer">ResearchGate ↗</a>
-              <a href="https://github.com/SergioBaltierra" target="_blank" rel="noreferrer">GitHub ↗</a>
-              <a href="https://www.webofscience.com/wos/author/record/8d99b816-c40b-41b3-b4cd-3f24dc18260d-0191d30aab" target="_blank" rel="noreferrer">Web of Science ↗</a>
-              <a href="https://www.getonbrd.com/p/sergio-antonio-baltierra-valenzuela" target="_blank" rel="noreferrer">Get on Board ↗</a>
-            </div>
-          </div>
-        </div>
+    <section class="section" id="contacto" aria-labelledby="contact-title">
+      <h2 id="contact-title" data-en="Contact and profiles">Contacto y perfiles</h2>
+      <p data-en="For research collaborations, talks, teaching, and student-supervision inquiries, please reach out through LinkedIn.">Para colaboraciones de investigación, charlas, docencia y consultas de supervisión de estudiantes, contáctame por LinkedIn.</p>
+      <div class="contact-grid">
+        <div class="contact-block"><span class="contact-label" data-en="Location">Ubicación</span><p data-en="Talca, Chile · Office details not listed in the CV">Talca, Chile.</p></div>
+        <div class="contact-block"><span class="contact-label" data-en="Professional contact">Contacto profesional</span><p><a href="https://cl.linkedin.com/in/sergiobaltierra" target="_blank" rel="noreferrer">LinkedIn · Sergio Baltierra</a></p></div>
+        <div class="contact-block"><span class="contact-label" data-en="Academic and professional profiles">Perfiles académicos y profesionales</span><p class="profile-links">
+          <a href="https://orcid.org/0000-0001-8885-9116" target="_blank" rel="noreferrer">ORCID</a>
+          <a href="https://scholar.google.com/citations?user=TBuha_cAAAAJ&amp;hl=es" target="_blank" rel="noreferrer">Google Scholar</a>
+          <a href="https://www.scopus.com/authid/detail.uri?authorId=56899069400" target="_blank" rel="noreferrer">Scopus</a>
+          <a href="https://www.researchgate.net/profile/Sergio_Antonio_Baltierra_Valenzuela" target="_blank" rel="noreferrer">ResearchGate</a>
+          <a href="https://www.webofscience.com/wos/author/record/8d99b816-c40b-41b3-b4cd-3f24dc18260d-0191d30aab" target="_blank" rel="noreferrer">Web of Science</a>
+          <a href="https://github.com/SergioBaltierra" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.getonbrd.com/p/sergio-antonio-baltierra-valenzuela" target="_blank" rel="noreferrer">Get on Board</a>
+        </p></div>
       </div>
     </section>
   </main>
-  <footer>
-    <div class="wrap footer-inner">
+
+  <footer class="site-footer">
+    <div class="page footer-inner">
       <span>© <span id="current-year">2026</span> Sergio Antonio Baltierra Valenzuela</span>
       <a href="#inicio" data-en="Back to top ↑">Volver arriba ↑</a>
-      <span data-en="Academic portfolio · GitHub Pages ready">Portafolio académico · Listo para GitHub Pages</span>
+      <span data-en="Academic profile">Perfil académico</span>
     </div>
   </footer>
-  <script>
-    const languageToggle = document.querySelector(".language-toggle");
-    const menuToggle = document.querySelector(".menu-toggle");
-    const navLinks = document.querySelector(".nav-links");
 
-    function setLanguage(language) {
-      const english = language === "en";
-      document.documentElement.lang = language;
-      document.querySelectorAll("[data-en]").forEach((item) => {
-        if (!item.hasAttribute("data-es")) item.dataset.es = item.textContent;
-        item.textContent = english ? item.dataset.en : item.dataset.es;
-      });
-      document.querySelectorAll("[data-en-aria-label]").forEach((item) => {
-        if (!item.hasAttribute("data-es-aria-label")) item.dataset.esAriaLabel = item.getAttribute("aria-label");
-        item.setAttribute("aria-label", english ? item.dataset.enAriaLabel : item.dataset.esAriaLabel);
-      });
-      languageToggle.textContent = english ? "ES" : "EN";
-      languageToggle.setAttribute("aria-pressed", String(english));
-      languageToggle.setAttribute("aria-label", english ? "Switch language to Spanish" : "Cambiar idioma a inglés");
-      try { localStorage.setItem("sergio-portfolio-language", language); } catch {}
-    }
-
-    languageToggle.addEventListener("click", () => {
-      setLanguage(document.documentElement.lang === "en" ? "es" : "en");
-    });
-    menuToggle.addEventListener("click", () => {
-      const open = menuToggle.getAttribute("aria-expanded") === "true";
-      const english = document.documentElement.lang === "en";
-      menuToggle.setAttribute("aria-expanded", String(!open));
-      menuToggle.setAttribute("aria-label", open ? (english ? "Open menu" : "Abrir menú") : (english ? "Close menu" : "Cerrar menú"));
-      navLinks.classList.toggle("is-open", !open);
-    });
-    navLinks.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        navLinks.classList.remove("is-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      }
-    });
-    document.querySelectorAll(".filter").forEach((button) => {
-      button.addEventListener("click", () => {
-        const filter = button.dataset.filter;
-        document.querySelectorAll(".filter").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-        document.querySelectorAll(".publication").forEach((item) => {
-          item.hidden = filter !== "all" && item.dataset.type !== filter;
-        });
-      });
-    });
-    try {
-      if (localStorage.getItem("sergio-portfolio-language") === "en") setLanguage("en");
-    } catch {}
-    document.querySelector("#current-year").textContent = new Date().getFullYear();
-  </script>
+  <script src="script.js" defer></script>
 </body>
 </html>
